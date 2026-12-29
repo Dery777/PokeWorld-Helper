@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <title>PokeWorld Helper</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PokeWorld Helper, início">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>PokeWorld <strong>Helper</strong></span>
+        </a>
+        <span class="local-badge"><span></span> Seus dados ficam neste dispositivo</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">SEU COMPANHEIRO DE JORNADA</p>
+            <h1>Planeje sua próxima aventura.</h1>
+            <p class="hero-copy">Organize seu time, acompanhe tarefas e deixe tudo pronto para voltar ao jogo.</p>
+          </div>
+          <div class="hero-orb" aria-hidden="true"><span>✦</span></div>
+        </section>
+
+        <nav class="tabs" aria-label="Seções do aplicativo">
+          <button class="tab active" data-view="overview">Visão geral</button>
+          <button class="tab" data-view="team">Meu time</button>
+          <button class="tab" data-view="types">Tipos</button>
+          <button class="tab" data-view="checklist">Checklist</button>
+          <button class="tab" data-view="captures">Capturas</button>
+          <button class="tab" data-view="reminders">Lembretes</button>
+        </nav>
+
+        <section class="view active" id="view-overview">
+          <div class="section-heading">
+            <div><p class="eyebrow">RESUMO</p><h2>Seu progresso de hoje</h2></div>
+            <span class="date-label" id="today-label"></span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon violet">✦</span><div><span class="stat-label">Pokémon no time</span><strong id="stat-team">0 / 6</strong></div></article>
+            <article class="stat-card"><span class="stat-icon mint">✓</span><div><span class="stat-label">Tarefas concluídas</span><strong id="stat-tasks">0 / 0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon gold">◉</span><div><span class="stat-label">Capturas registradas</span><strong id="stat-captures">0</strong></div></article>
+          </div>
+          <div class="overview-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">PARA HOJE</p><h3>Checklist diário</h3></div><button class="text-button" data-go="checklist">Ver tudo <span aria-hidden="true">→</span></button></div>
+              <div id="overview-tasks" class="compact-list"></div>
+            </article>
+            <article class="panel tip-panel">
+              <span class="tip-icon">✧</span>
+              <p class="eyebrow">DICA RÁPIDA</p>
+              <h3>Confira a vantagem de tipo antes da batalha.</h3>
+              <p>Use a calculadora para consultar multiplicadores de dano da tabela oficial de tipos.</p>
+              <button class="button button-secondary" data-go="types">Abrir calculadora <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-team">
+          <div class="section-heading"><div><p class="eyebrow">EQUIPE</p><h2>Meu time</h2><p class="section-copy">Cadastre até seis Pokémon e mantenha seus golpes à mão.</p></div><span id="team-count" class="count-pill">0 / 6</span></div>
+          <article class="panel form-panel">
+            <h3 id="team-form-title">Adicionar Pokémon</h3>
+            <form id="team-form" class="form-grid">
+              <label>Nome<input name="name" maxlength="40" placeholder="Ex.: Pikachu" required></label>
+              <label>Nível<input name="level" type="number" min="1" max="100" inputmode="numeric" placeholder="25" required></label>
+              <label>Tipo principal<select name="type" required></select></label>
+              <label class="wide">Golpes <span class="optional">(separados por vírgula)</span><input name="moves" maxlength="180" placeholder="Choque do Trovão, Quick Attack"></label>
+              <div class="form-actions wide"><button class="button button-primary" type="submit" id="team-submit">Adicionar ao time</button><button class="button button-quiet hidden" type="button" id="team-cancel">Cancelar</button></div>
+            </form>
+          </article>
+          <div id="team-list" class="card-grid"></div>
+        </section>
+
+        <section class="view" id="view-types">
+          <div class="section-heading"><div><p class="eyebrow">ESTRATÉGIA</p><h2>Vantagem de tipo</h2><p class="section-copy">Consulte como um golpe se comporta contra um ou dois tipos defensores.</p></div></div>
+          <article class="panel calculator-panel">
+            <form id="type-form" class="type-form">
+              <label>Tipo do golpe<select name="attack" required></select></label>
+              <span class="versus">contra</span>
+              <label>Tipo do oponente<select name="defense1" required></select></label>
+              <label>Segundo tipo <span class="optional">(opcional)</span><select name="defense2"><option value="">Nenhum</option></select></label>
+              <button class="button button-primary" type="submit">Calcular</button>
+            </form>
+            <div id="type-result" class="type-result" aria-live="polite">
+              <span class="result-symbol">✧</span><div><strong>Escolha os tipos</strong><p>O resultado aparecerá aqui.</p></div>
+            </div>
+            <p class="fine-print">A efetividade depende do tipo do golpe, não do tipo do Pokémon que o usa. A tabela segue as relações oficiais de tipo (Geração VI em diante).</p>
+          </article>
+        </section>
+
+        <section class="view" id="view-checklist">
+          <div class="section-heading"><div><p class="eyebrow">ROTINA</p><h2>Checklist diário</h2><p class="section-copy">Suas marcações são reiniciadas automaticamente quando o dia muda.</p></div><span id="checklist-date" class="date-label"></span></div>
+          <article class="panel form-panel">
+            <h3>Adicionar tarefa</h3>
+            <form id="task-form" class="inline-form"><label class="sr-only" for="task-name">Nome da tarefa</label><input id="task-name" name="name" maxlength="90" placeholder="Ex.: Coletar recompensa do evento" required><button class="button button-primary" type="submit">Adicionar</button></form>
+          </article>
+          <div class="panel task-panel"><div id="task-list" class="task-list"></div><p id="empty-tasks" class="empty-state hidden">Nenhuma tarefa ainda. Adicione uma tarefa acima.</p></div>
+        </section>
+
+        <section class="view" id="view-captures">
+          <div class="section-heading"><div><p class="eyebrow">DIÁRIO</p><h2>Registro de capturas</h2><p class="section-copy">Guarde onde encontrou cada Pokémon e destaque seus shinies.</p></div><span id="capture-count" class="count-pill">0 capturas</span></div>
+          <article class="panel form-panel">
+            <h3>Nova captura</h3>
+            <form id="capture-form" class="form-grid capture-form">
+              <label>Pokémon<input name="name" maxlength="50" placeholder="Ex.: Eevee" required></label>
+              <label>Onde encontrou?<input name="location" maxlength="100" placeholder="Ex.: Floresta de Viridian" required></label>
+              <label class="check-label"><input name="shiny" type="checkbox"><span>É shiny</span></label>
+              <div class="form-actions"><button class="button button-primary" type="submit">Registrar captura</button></div>
+            </form>
+          </article>
+          <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input id="capture-search" type="search" placeholder="Buscar por nome..." aria-label="Buscar capturas por nome"></label></div>
+          <div id="capture-list" class="capture-list"></div>
+          <p id="empty-captures" class="empty-state hidden">Nenhuma captura encontrada.</p>
+        </section>
+
+        <section class="view" id="view-reminders">
+          <div class="section-heading"><div><p class="eyebrow">NO SEU TEMPO</p><h2>Lembretes</h2><p class="section-copy">Defina horários para lembrar de voltar e coletar recompensas.</p></div></div>
+          <article class="panel form-panel">
+            <h3>Novo lembrete</h3>
+            <form id="reminder-form" class="inline-form reminder-form">
+              <label class="sr-only" for="reminder-time">Horário</label><input id="reminder-time" name="time" type="time" required>
+              <label class="sr-only" for="reminder-label">Mensagem do lembrete</label><input id="reminder-label" name="label" maxlength="80" placeholder="Ex.: Coletar recompensas" required>
+              <button class="button button-primary" type="submit">Adicionar</button>
+            </form>
+            <div class="notification-row"><p id="notification-status">Notificações do navegador precisam de permissão.</p><button class="text-button" id="notification-enable" type="button">Ativar notificações</button></div>
+          </article>
+          <div id="reminder-list" class="reminder-list"></div>
+          <article class="notice"><span aria-hidden="true">ⓘ</span><p>Por limitações dos navegadores, os avisos funcionam enquanto o PokeWorld Helper estiver aberto. Eles não são enviados com o app fechado ou suspenso. No celular, use um endereço HTTPS ou localhost e permita notificações.</p></article>
+        </section>
+
+        <section class="data-tools">
+          <div><strong>Backup local</strong><span>Exporte ou importe seu arquivo JSON.</span></div>
+          <div class="data-actions"><button class="button button-quiet" id="export-data" type="button">↓ Exportar JSON</button><button class="button button-quiet" id="import-data" type="button">↑ Importar JSON</button><input id="import-file" class="hidden" type="file" accept="application/json,.json"></div>
+        </section>
+        <p id="app-status" class="app-status" aria-live="polite"></p>
+      </main>
+      <footer>Feito para organizar sua jornada. Este app não controla nem interage com o jogo.</footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
